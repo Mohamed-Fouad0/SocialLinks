@@ -1,0 +1,420 @@
+﻿@model SocialLinks.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = Model.User!.UserName;
+}
+
+
+    <!-- ================= Profile ================= -->
+
+    
+
+            <div class="row align-items-center">
+
+                <!-- Profile Data -->
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <!-- ================= Left : Profile Image ================= -->
+
+                            <div class="col-md-2 border-end d-flex align-items-center justify-content-center">  
+
+                                <img src="@Model.User.ProfileImagePath"
+                                     class="rounded-circle shadow mb-3"
+                                     style="width:160px;height:160px;object-fit:cover;" />
+
+                            </div>
+
+
+
+                            <!-- ================= Center : User Data ================= -->
+
+                            <div class="col-md-8 px-4">
+
+                                <h2 class="fw-bold mb-2"
+                                    style="word-break:break-word;">
+
+                                    @Model.User.UserName
+
+                                </h2>
+
+                                @if (!string.IsNullOrWhiteSpace(Model.User.Bio))
+                                {
+                                    <p class="text-muted"
+                                       style="word-break:break-word;">
+
+                                        @Model.User.Bio
+
+                                    </p>
+                                }
+
+                                <hr />
+
+                                <p class="mb-2">
+
+                                    <i class="bi bi-envelope-fill text-primary me-2"></i>
+
+                                    @Model.User.Email
+
+                                </p>
+
+                                <p class="mb-4">
+
+                                    <i class="bi bi-calendar-check-fill text-success me-2"></i>
+
+                                    <strong>Joined At :</strong>
+
+                                    @Model.User.CreatedAt.ToString("dd MMM yyyy")
+
+                                </p>
+
+                                <div class="d-flex gap-3">
+
+                                    <a asp-action="Edit"
+                                       class="btn btn-warning">
+
+                                        Update Profile
+
+                                    </a>
+
+                                    <a asp-controller="Profile"
+                                       asp-action="ChangePassword"
+                                       class="btn btn-primary">
+                                        Change Password
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- ================= Right : Delete ================= -->
+
+                            <div class="col-md-2 d-flex justify-content-end">
+
+                                <form asp-action="DeleteAccount"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete your account?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+
+                                        Delete Account
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                
+                
+                <!-- ================= Platforms ================= -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h4 class="mb-9">
+
+                    Platforms
+
+                </h4>
+
+                <a asp-action="Platforms"
+                   class="btn btn-success">
+
+                    Manage Platforms
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.User.UserPlatforms != null &&
+                 Model.User.UserPlatforms.Any())
+            {
+                <div class="d-flex flex-wrap gap-3">
+
+                    @foreach (var item in Model.User.UserPlatforms)
+                    {
+                        <a href="@item.Url"
+                           target="_blank"
+                           class="text-decoration-none">
+
+                            <div class="border rounded-pill px-3 py-2 shadow-sm d-flex align-items-center">
+
+                                <img src="@item.Platform.IconPath"
+                                     width="28"
+                                     height="28"
+                                     class="me-2" />
+
+                                <span class="fw-semibold text-dark">
+
+                                    @item.Platform.Name
+
+                                </span>
+
+                            </div>
+
+                        </a>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mb-0">
+
+                    No Platforms Added Yet.
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= Posts ================= -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h4 class="mb-0">
+
+                    Posts
+
+                </h4>
+
+                <a asp-controller="Post"
+                   asp-action="Create"
+                   class="btn btn-success">
+
+                    + Create New Post
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Posts != null && Model.Posts.Any())
+            {
+                foreach (var post in Model.Posts)
+                {
+                    <div class="card shadow mb-4">
+
+                        <div class="card-header d-flex justify-content-between align-items-center">
+
+                            <h4 class="mb-0">
+
+                                @post.Caption
+
+                            </h4>
+
+                            @if (post.IsActive)
+                            {
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+
+                                    Hidden
+
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="card-body">
+                            <!-- ================= Post Owner ================= -->
+
+                            <div class="d-flex align-items-center mb-3">
+
+                                <img src="@Model.User.ProfileImagePath"
+                                     class="rounded-circle shadow-sm"
+                                     style="width:55px;height:55px;object-fit:cover;" />
+
+                                <div class="ms-3">
+
+                                    <h6 class="fw-bold mb-0">
+
+                                        @Model.User.UserName
+
+                                    </h6>
+
+                             
+                                    <small class="text-secondary d-block">
+
+                                        Posted At :
+                                        @post.CreatedAt.ToString("MMM d, h:mm tt")
+
+                                    </small>
+
+                                    @if (post.UpdatedAt.HasValue)
+                                    {
+                                        <small class="text-secondary d-block ">
+
+                                            Edited At :
+                                            @post.UpdatedAt.Value.ToString("MMM d, h:mm tt")
+
+                                        </small>
+                                    }
+                                    <small class="text-muted">
+                                        Bio :
+                                        @Model.User.Bio
+
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <hr />
+
+                            <p class="fs-5">
+
+                                @post.Description
+
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(post.ImagePath))
+                            {
+                                <div class="text-center my-4">
+
+                                    <img src="@post.ImagePath"
+                                         class="img-fluid rounded shadow"
+                                         style="max-height:400px;" />
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="card-footer">
+
+                            <div class="d-flex flex-wrap gap-3 justify-content-between">
+
+                                <a asp-controller="Public"
+                                   asp-action="Post"
+                                   asp-route-username="@Model.User.UserName"
+                                   asp-route-postId="@post.Id"
+                                   class="btn btn-info">
+
+                                    Post Details
+
+                                </a>
+
+                                <a asp-controller="Post"
+                                   asp-action="Edit"
+                                   asp-route-id="@post.Id"
+                                   class="btn btn-warning">
+
+                                    Edit Post
+
+                                </a>
+
+                                <a href="@post.Url"
+                                   target="_blank"
+                                   class="btn btn-primary">
+
+                                    Apply Now
+
+                                </a>
+
+                                @if (post.IsActive)
+                                {
+                                    <form asp-controller="Post"
+                                          asp-action="ToggleStatus"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@post.Id" />
+
+                                        <button class="btn btn-secondary">
+
+                                            Hide Post
+
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-controller="Post"
+                                          asp-action="ToggleStatus"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@post.Id" />
+
+                                        <button class="btn btn-success">
+
+                                            Show Post
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                                <a asp-controller="Post"
+                                   asp-action="Delete"
+                                   asp-route-id="@post.Id"
+                                   class="btn btn-danger">
+
+                                    Delete Post
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info">
+
+                    You haven't created any posts yet.
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+

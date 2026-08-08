@@ -1,0 +1,118 @@
+﻿@model SocialLinks.ViewModels.PostViewModel
+
+@{
+    ViewData["Title"] = "Post Details";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+
+                        @Model.Caption
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+
+                        <img src="@Model.ProfileImagePath"
+                             class="rounded-circle border me-3"
+                             style="width:70px;height:70px;object-fit:cover;" />
+
+                        <div>
+
+                            <h5 class="mb-0">
+
+                                @Model.UserName
+
+                            </h5>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.UserBio))
+                            {
+                                <small class="text-muted">
+
+                                    @Model.UserBio
+
+                                </small>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+                    <small class="text-secondary d-block">
+
+                        Posted At :
+                        @Model.CreatedAt.ToString("MMM d, h:mm tt")
+
+                    </small>
+
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <small class="text-secondary d-block mb-3">
+
+                            Edited At :
+                            @Model.UpdatedAt.Value.ToString("MMM d, h:mm tt")
+
+                        </small>
+                    }
+
+                    <hr />
+
+                    <p class="fs-5">
+
+                        @Model.Description
+
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                    {
+                        <div class="text-center my-4">
+
+                            <img src="@Model.ImagePath"
+                                 class="img-fluid rounded shadow"
+                                 style="max-height:500px;" />
+
+                        </div>
+                    }
+
+                    <div class="mt-4 d-flex justify-content-between">
+
+                        <a href="@Model.Url"
+                           target="_blank"
+                           class="btn btn-primary">
+
+                            Apply Here
+
+                        </a>
+
+                        <a asp-controller="Profile"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+
+                            Back
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

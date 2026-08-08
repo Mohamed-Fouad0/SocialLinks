@@ -1,0 +1,94 @@
+﻿@model SocialLinks.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-5">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-body p-5">
+
+                <h2 class="text-center fw-bold mb-4">
+                    Create New Account
+                </h2>
+
+                <form asp-action="Register" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+
+                        <label asp-for="UserName" class="form-label"></label>
+
+                        <input asp-for="UserName" class="form-control" />
+
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Email" class="form-label"></label>
+
+                        <input asp-for="Email" class="form-control" />
+
+                        <span asp-validation-for="Email" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Password" class="form-label"></label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control" />
+
+                        <span asp-validation-for="Password" class="text-danger"></span>
+
+                    </div>
+
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3"></div>
+
+                    <button type="submit"
+                            class="btn btn-success w-100">
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <hr />
+
+                <div class="text-center">
+
+                    Already have an account?
+
+                    <a asp-action="Login" title="This Will Redirect You To The Login Page.">
+
+                        Login
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
